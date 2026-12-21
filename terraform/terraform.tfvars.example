@@ -1,0 +1,4 @@
+workload_name       = "payments"
+environment         = "prod"
+location            = "eastus2"
+resource_group_name = "rg-security-prod-eastus2"

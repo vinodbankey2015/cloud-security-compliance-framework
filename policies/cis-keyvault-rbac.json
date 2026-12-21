@@ -1,0 +1,24 @@
+{
+  "properties": {
+    "displayName": "CIS - Azure Key Vault must use RBAC authorization",
+    "policyType": "Custom",
+    "mode": "Indexed",
+    "description": "Enforces Azure RBAC permission model on all Key Vaults per Zero Trust & CIS standards.",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "defaultValue": "Deny",
+        "allowedValues": ["Audit", "Deny", "Disabled"]
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          { "field": "type", "equals": "Microsoft.KeyVault/vaults" },
+          { "field": "Microsoft.KeyVault/vaults/enableRbacAuthorization", "notEquals": true }
+        ]
+      },
+      "then": { "effect": "[parameters('effect')]" }
+    }
+  }
+}
